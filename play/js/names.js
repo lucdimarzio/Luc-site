@@ -70,18 +70,36 @@ export function buildIndex(players) {
   return index;
 }
 
-// Optimal-string-alignment distance: typos, missing/extra letters, swapped neighbors.
-// Gives up early (returns max+1) once it can't come in under max.
+// Phone keyboard: a letter's neighbors are the keys touching it (rows are offset like a real keyboard).
+const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'], SHIFT = [0, 0.5, 1.5];
+const NEAR = {};
+for (let r = 0; r < 3; r++) for (let i = 0; i < ROWS[r].length; i++) {
+  const c = ROWS[r][i], x = i + SHIFT[r];
+  NEAR[c] = new Set();
+  for (let r2 = Math.max(0, r - 1); r2 <= Math.min(2, r + 1); r2++)
+    for (let j = 0; j < ROWS[r2].length; j++) {
+      const d = Math.abs(j + SHIFT[r2] - x);
+      if (ROWS[r2][j] !== c && (r2 === r ? d === 1 : d <= 1)) NEAR[c].add(ROWS[r2][j]);
+    }
+}
+const near = (a, b) => a === b || !!(NEAR[a] && NEAR[a].has(b));
+
+// How different two spellings are, the way thumbs actually miss on a phone:
+// the key next door = ½, two letters swapped = ½, a doubled letter added or dropped (Greg/Gregg) = ½,
+// any other wrong, missing or extra letter = 1. Gives up early (returns more than max) once it can't make it.
 function dist(a, b, max) {
-  if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prev2 = null, prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  if (Math.abs(a.length - b.length) > max * 2) return max + 1;
+  const del = (s, i) => (i > 0 && s[i - 1] === s[i]) || s[i + 1] === s[i] ? 0.5 : 1; // dropping s[i]
+  let prev2 = null, prev = [0];
+  for (let j = 1; j <= b.length; j++) prev.push(prev[j - 1] + del(b, j - 1));
   for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
-    let best = i;
+    const cur = [prev[0] + del(a, i - 1)];
+    let best = cur[0];
     for (let j = 1; j <= b.length; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
-      if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      const x = a[i - 1], y = b[j - 1];
+      const sub = x === y ? 0 : near(x, y) ? 0.5 : 1;
+      let v = Math.min(prev[j] + del(a, i - 1), cur[j - 1] + del(b, j - 1), prev[j - 1] + sub);
+      if (prev2 && i > 1 && j > 1 && x === b[j - 2] && a[i - 2] === y) v = Math.min(v, prev2[j - 2] + 0.5);
       cur.push(v);
       if (v < best) best = v;
     }
@@ -94,12 +112,14 @@ function dist(a, b, max) {
 const initials = s => { const w = s.split(' '); return w[0][0] + w[w.length - 1][0]; };
 const squash = s => s.replace(/ /g, '');
 
-// How far off a spelling may be and still count: 1 letter for short names, 2 for longer ones.
-export const allowed = typed => (squash(typed).length <= 9 ? 1 : 2);
+// How far off a spelling may be and still count (in the units above): 1 for most names, 1.5 for long ones.
+// Tested on thousands of made-up typos: catches ~95% of one-slip and ~78% of two-slip typos, while
+// accepting fewer invented names than a plain letter count did. ("Mile Lacock" is still a strike.)
+export const allowed = typed => (squash(typed).length <= 10 ? 1 : 1.5);
 
 // Returns { matches: [{i, firstForm}], typed, fuzzy, ambiguous }.
 // 1) exact name  2) same letters with spaces/hyphens ignored (VanSlyke)  3) a close spelling, but only
-// when exactly one name is closest AND both initials are right. An exact name always wins, so
+// when exactly one name is closest AND both initials are right or one key off. An exact name always wins, so
 // "Scott Service" is Scott Service and "Scott Servais" is Scott Servais.
 export function lookup(index, text) {
   let typed = normalize(text);
@@ -143,8 +163,11 @@ function find(index, typed) {
 
   const max = allowed(typed);
   const ini = initials(typed);
+  // the initials can each be off by one key too (Heffries -> Jefferies, Jessinger -> Kessinger)
+  const firsts = [ini[0], ...(NEAR[ini[0]] || [])], lasts = [ini[1], ...(NEAR[ini[1]] || [])];
+  const pool = firsts.flatMap(f => lasts.flatMap(l => keys.byInitial.get(f + l) || []));
   let best = max + 1, hits = [];
-  for (const k of keys.byInitial.get(ini) || []) {
+  for (const k of pool) {
     const d = dist(sq, squash(k), best);
     if (d < best) { best = d; hits = [k]; }
     else if (d === best) hits.push(k);

@@ -7,8 +7,10 @@ A phone-friendly name-chain game. Baseball first; other categories later.
 - `play/js/engine.js` — every rule (turns, strikes, double letters, pause, 8-hour reset)
 - `play/js/names.js` — matches what someone typed to a real player: real/given names and register nicknames
   (Babe Ruth = George Herman Ruth, Tuffy Rhodes), everyday short forms (Vlad, Javy, Mike — only when nobody
-  actually goes by that name), and close spellings (1 letter off for short names, 2 for longer; both initials
-  must be right; if two different players are equally close it says "too close to call" and lets you retype)
+  actually goes by that name), and close spellings, scored the way thumbs miss on a phone: the key next door, two
+  swapped letters, or a doubled letter added/dropped count ½; any other slip counts 1. Up to 1 is allowed
+  (1.5 for names over 10 letters), and each initial can be off by one key (Heffries → Jefferies). If two
+  different players are equally close it says "too close to call" and lets you retype)
 - `play/js/backend-firebase.js` — online play; `backend-local.js` — test mode
 - `play/js/firebase-config.js` — paste your Firebase keys here
 - `play/data/baseball.json` — every MLB player with MLB's listed primary position (rebuild with
