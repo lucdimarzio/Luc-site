@@ -856,6 +856,18 @@ a.card:hover{ border-color:var(--accent); opacity:1; }
 }
 .edge-cta-btn:hover{ opacity:1; transform:translate(-3px,-3px); box-shadow:6px 6px 0 var(--accent-ink), 6px 6px 0 1px var(--accent-hi); }
 
+/* Home "Connect": two doors, churches first */
+.edge-doors{ display:grid; grid-template-columns:1.25fr 1fr; gap:16px; }
+.edge-doors .edge-cta{ display:flex; flex-direction:column; align-items:flex-start; }
+.edge-doors .edge-cta h2{ font-size:clamp(40px, 5vw, 76px); }
+.edge-doors .edge-cta p{ flex:1; }
+.edge-cta--alt{ background:transparent; color:var(--text); border:1px solid var(--line); background-image:none; }
+.edge-cta--alt .edge-label, .edge-cta--alt p{ color:var(--muted); }
+.edge-cta--alt h2{ color:var(--text); }
+.edge-cta--alt .edge-cta-btn{ background:transparent; color:var(--accent-hi); border:1px solid var(--accent-hi); }
+.edge-cta--alt .edge-cta-btn:hover{ box-shadow:6px 6px 0 var(--accent-hi); }
+@media (max-width: 860px){ .edge-doors{ grid-template-columns:1fr; } }
+
 /* Sections slide in on scroll (only when JS is on and motion is OK) */
 .edge-js .edge-reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
 .edge-js .edge-reveal.is-in{ opacity:1; transform:none; }

@@ -31,6 +31,7 @@ description: Submit music for a Bar Exam review, or reach out to Luc DiMarzio ab
         <span>What can I help with?</span>
         <select name="request_type" id="request-type" required>
           <option value="" disabled selected>Choose one</option>
+          <option>Church or ministry (worship leading, training, consulting)</option>
           <option>Album or EP review (Bar Exam)</option>
           <option>Single for Luc's Picks</option>
           <option>Interview request</option>
@@ -110,7 +111,7 @@ description: Submit music for a Bar Exam review, or reach out to Luc DiMarzio ab
     music.hidden = !/review|Luc's Picks|Interview/.test(v);
   }
   type.addEventListener('change', update);
-  var pick = { vocal: 'Vocal coaching', music: 'Album or EP review (Bar Exam)', training: 'Worship team training' };
+  var pick = { church: 'Church or ministry (worship leading, training, consulting)', vocal: 'Vocal coaching', music: 'Album or EP review (Bar Exam)', training: 'Worship team training' };
   function choose(label) {
     for (var i = 0; i < type.options.length; i++) {
       if (type.options[i].text === label) { type.selectedIndex = i; break; }
