@@ -68,6 +68,85 @@
     })();
   </script>
 
+  <script>
+    /* Phones: swipe left/right on a main tab to go to the next/previous tab in the menu. */
+    (function () {
+      var KEY = 'swipeDir';
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Slide animation: only for swipes, never for normal link taps.
+      function quiet(vt) { ['ready', 'finished', 'updateCallbackDone'].forEach(function (p) { if (vt[p]) vt[p].catch(function () {}); }); }
+      addEventListener('pageswap', function (e) {
+        if (!e.viewTransition) return;
+        quiet(e.viewTransition);
+        if (!sessionStorage.getItem(KEY)) e.viewTransition.skipTransition();
+      });
+      addEventListener('pagereveal', function (e) {
+        var dir = sessionStorage.getItem(KEY);
+        sessionStorage.removeItem(KEY);
+        if (!e.viewTransition) return;
+        quiet(e.viewTransition);
+        if (!dir || reduce) e.viewTransition.skipTransition();
+        else e.viewTransition.types.add(dir);
+      });
+
+      if (!matchMedia('(max-width: 860px) and (pointer: coarse)').matches) return;
+      var links = Array.prototype.slice.call(document.querySelectorAll('header .menu a'));
+      var here = location.pathname.replace(/index\.html$/, '');
+      var idx = -1;
+      links.forEach(function (a, i) { if (a.getAttribute('href') === here) idx = i; });
+      if (idx < 0) return; // only on the main tabs themselves, not reviews or sub-pages
+
+      var main = document.querySelector('main');
+      var sx, sy, st, live, horiz;
+
+      function blocked(el) {
+        for (; el && el !== document.body; el = el.parentElement) {
+          if (el.matches('input, textarea, select, .menu, .edge-ticker, iframe')) return true;
+          if (el.scrollWidth > el.clientWidth + 2) {
+            var o = getComputedStyle(el).overflowX;
+            if (o === 'auto' || o === 'scroll') return true;
+          }
+        }
+        return false;
+      }
+      function reset() {
+        if (main) { main.style.transition = 'transform .2s ease'; main.style.transform = ''; }
+      }
+
+      addEventListener('touchstart', function (e) {
+        live = false;
+        if (e.touches.length !== 1) return;
+        var t = e.touches[0];
+        if (t.clientX < 28 || t.clientX > innerWidth - 28) return; // leave the phone's own edge swipes alone
+        if (blocked(e.target)) return;
+        sx = t.clientX; sy = t.clientY; st = Date.now(); live = true; horiz = null;
+      }, { passive: true });
+
+      addEventListener('touchmove', function (e) {
+        if (!live) return;
+        var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (horiz === null && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) horiz = Math.abs(dx) > Math.abs(dy) * 2;
+        if (!horiz) { if (horiz === false) live = false; return; }
+        var target = links[idx + (dx < 0 ? 1 : -1)];
+        if (main && !reduce) { main.style.transition = 'none'; main.style.transform = 'translateX(' + (dx * (target ? 0.25 : 0.08)) + 'px)'; }
+      }, { passive: true });
+
+      addEventListener('touchend', function (e) {
+        if (!live) return;
+        live = false;
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        var target = links[idx + (dx < 0 ? 1 : -1)];
+        if (horiz && target && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2 && Date.now() - st < 700) {
+          sessionStorage.setItem(KEY, dx < 0 ? 'slide-next' : 'slide-prev');
+          location.href = target.href;
+        } else reset();
+      }, { passive: true });
+      addEventListener('touchcancel', function () { live = false; reset(); }, { passive: true });
+      addEventListener('pageshow', function () { reset(); });
+    })();
+  </script>
+
   <!-- Visitor stats (GoatCounter: privacy-friendly, no cookies). Dashboard: lucdimarzio.goatcounter.com -->
   <script data-goatcounter="https://lucdimarzio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

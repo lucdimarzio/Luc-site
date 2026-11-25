@@ -1019,3 +1019,17 @@ h1{ overflow-wrap:break-word; }
 .edge-ticker a{ display:inline-flex; align-items:center; gap:10px; }
 .tick-tag{ font-family:var(--mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; padding:3px 7px; border:1px solid var(--accent-ink); line-height:1.2; }
 @media (max-width: 720px){ .tick-tag{ font-size:10px; padding:2px 6px; } }
+
+/* Phones: slide between main tabs after a swipe (the script skips it for normal taps) */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference){
+  @view-transition{ navigation: auto; }
+}
+::view-transition-old(root), ::view-transition-new(root){ animation-duration:.3s; animation-timing-function:cubic-bezier(.2,.7,.2,1); }
+html:active-view-transition-type(slide-next)::view-transition-old(root){ animation-name:swipe-out-left; }
+html:active-view-transition-type(slide-next)::view-transition-new(root){ animation-name:swipe-in-right; }
+html:active-view-transition-type(slide-prev)::view-transition-old(root){ animation-name:swipe-out-right; }
+html:active-view-transition-type(slide-prev)::view-transition-new(root){ animation-name:swipe-in-left; }
+@keyframes swipe-out-left{ to{ transform:translateX(-30%); opacity:0; } }
+@keyframes swipe-in-right{ from{ transform:translateX(30%); opacity:0; } }
+@keyframes swipe-out-right{ to{ transform:translateX(30%); opacity:0; } }
+@keyframes swipe-in-left{ from{ transform:translateX(-30%); opacity:0; } }
