@@ -1,15 +1,18 @@
 ---
 layout: default
 title: Leadership
-nav: writing
+nav: leadership
 description: Team trainings from Luc DiMarzio on worship leadership, discipleship, creativity and the culture of a healthy worship team.
 ---
 {% assign trainings = site.trainings | sort: "order" %}
 <main class="container">
   <section class="hero">
-    <div class="kicker">Writing &middot; Leadership</div>
+    <div class="kicker">Lead</div>
     <h1>Leadership</h1>
     <p class="subhead">Most of these started as trainings for my teams. Together they show the vision for what we do and the culture I try to build: character over talent, discipleship over performance, and a team that's healthy enough to last.</p>
+    <div class="home-actions">
+      <a class="pill pill-strong" href="/submit/?type=leadership#contact-form">Leadership coaching &rarr;</a>
+    </div>
   </section>
 
   <section class="section">
@@ -23,5 +26,14 @@ description: Team trainings from Luc DiMarzio on worship leadership, discipleshi
       </a>
       {% endfor %}
     </div>
+  </section>
+
+  <section class="section">
+    <aside class="card training-invite">
+      <div class="kicker">Leadership coaching</div>
+      <h2>Want help leading your team?</h2>
+      <p>Whether you're building a worship ministry, leading a staff or growing as a leader yourself, I'd love to talk about what that looks like where you are.</p>
+      <a class="pill pill-strong" href="/submit/?type=leadership#contact-form">Let's talk &rarr;</a>
+    </aside>
   </section>
 </main>

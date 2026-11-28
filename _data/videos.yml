@@ -1,4 +1,4 @@
-# Videos on The Work page, newest/featured first. The first one also shows in the home page ticker.
+# Videos on the Music page, newest/featured first. The first one also shows in the home page ticker.
 # To add a video, copy a block, put it at the top, and change the details.
 # img: leave out to use the YouTube thumbnail. art: true for square cover art.
 - title: "Manger Throne"
