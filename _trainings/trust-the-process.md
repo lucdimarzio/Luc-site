@@ -1,4 +1,5 @@
 ---
+redirect_from: /writing/leadership/trust-the-process/
 title: "Trust the Process"
 subtitle: "Discovering how to unlock your creative potential."
 order: 6

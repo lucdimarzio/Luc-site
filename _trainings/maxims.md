@@ -1,4 +1,5 @@
 ---
+redirect_from: /writing/leadership/maxims/
 title: "The Maxims"
 subtitle: "Shedding the myths of what it means to be a creative leader."
 order: 1

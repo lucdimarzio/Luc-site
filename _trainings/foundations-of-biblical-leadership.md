@@ -1,4 +1,5 @@
 ---
+redirect_from: /writing/leadership/foundations-of-biblical-leadership/
 title: "Foundations of Biblical Leadership"
 subtitle: "Seeing life's experiences through the lens of Christ and a gospel-centered worldview."
 order: 8

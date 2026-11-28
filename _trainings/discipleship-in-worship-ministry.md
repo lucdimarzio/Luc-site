@@ -1,4 +1,5 @@
 ---
+redirect_from: /writing/leadership/discipleship-in-worship-ministry/
 title: "Discipleship in Worship Ministry"
 subtitle: "Discipleship principles for worship leaders who want to grow deep spiritual maturity."
 order: 4

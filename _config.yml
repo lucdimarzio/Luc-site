@@ -7,6 +7,8 @@ share_image: /assets/img/share.jpg
 # Builds /sitemap.xml so Google can find every page
 plugins:
   - jekyll-sitemap
+  # Sends old addresses (like /writing/leadership/) to their new home
+  - jekyll-redirect-from
 
 # Album reviews live in _reviews/ — one Markdown file per review.
 # To add a review, copy any file in _reviews/, rename it, and change the details at the top.
@@ -17,7 +19,7 @@ collections:
   # Team trainings live in _trainings/ — one file per training, slides in assets/img/trainings/<name>/
   trainings:
     output: true
-    permalink: /writing/leadership/:name/
+    permalink: /leadership/:name/
 
 defaults:
   - scope:

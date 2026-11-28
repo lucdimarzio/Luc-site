@@ -1,4 +1,5 @@
 ---
+redirect_from: /writing/leadership/identity-mirror/
 title: "Identity Mirror"
 subtitle: "Our true identity in Christ."
 order: 9

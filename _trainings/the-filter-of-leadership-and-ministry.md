@@ -1,4 +1,5 @@
 ---
+redirect_from: /writing/leadership/the-filter-of-leadership-and-ministry/
 title: "The Filter of Leadership and Ministry"
 subtitle: "The means are not the end."
 order: 10

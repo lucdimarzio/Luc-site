@@ -1,4 +1,5 @@
 ---
+redirect_from: /writing/leadership/vocalist-on-a-worship-team/
 title: "Being a Vocalist on a Worship Team"
 subtitle: "Practices, focal points and health for vocalists on a worship team."
 order: 7

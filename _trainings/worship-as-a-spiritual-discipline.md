@@ -1,4 +1,5 @@
 ---
+redirect_from: /writing/leadership/worship-as-a-spiritual-discipline/
 title: "Worship As A Spiritual Discipline"
 subtitle: "Music is just one expression of worship."
 order: 5
