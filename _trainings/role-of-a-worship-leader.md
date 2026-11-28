@@ -3,6 +3,7 @@ redirect_from: /writing/leadership/role-of-a-worship-leader/
 title: "The Role and Responsibilities of a Worship Leader"
 subtitle: "The spiritual, emotional and practical responsibilities of a worship leader in the church."
 order: 2
+plan_month: 3
 slides: role-of-a-worship-leader
 slide_count: 5
 preview_slides: 1

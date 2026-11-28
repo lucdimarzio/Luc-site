@@ -3,6 +3,7 @@ redirect_from: /writing/leadership/worship-as-a-spiritual-discipline/
 title: "Worship As A Spiritual Discipline"
 subtitle: "Music is just one expression of worship."
 order: 5
+plan_month: 2
 summary: "Worship is more than the songs we sing on Sunday. What it means to make worship a daily, whole-life discipline, and why we need to do it together."
 ---
 

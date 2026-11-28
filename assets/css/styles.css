@@ -1033,3 +1033,20 @@ html:active-view-transition-type(slide-prev)::view-transition-new(root){ animati
 @keyframes swipe-in-right{ from{ transform:translateX(30%); opacity:0; } }
 @keyframes swipe-out-right{ to{ transform:translateX(30%); opacity:0; } }
 @keyframes swipe-in-left{ from{ transform:translateX(-30%); opacity:0; } }
+
+/* Leadership page: coaching intro */
+.coach{ border:1px solid var(--line); padding:36px 32px; }
+.coach-title{ font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.5px; line-height:.95; font-size:clamp(38px, 5.5vw, 64px); margin:12px 0 18px; }
+.coach-title em{ font-style:normal; color:var(--accent-hi); }
+.coach-lede{ font-size:17px; line-height:1.65; max-width:62ch; margin:0 0 28px; }
+.coach-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:0 0 26px; }
+.coach-card{ border:1px solid var(--line); padding:20px; }
+.coach-card h3{ font-size:18px; margin:8px 0 8px; }
+.coach-card p{ margin:0; font-size:14.5px; line-height:1.55; color:var(--muted); }
+.coach-bridge{ border-top:1px solid var(--line); padding-top:22px; margin:30px 0 0; color:var(--muted); max-width:70ch; }
+@media (max-width: 720px){ .coach{ padding:26px 20px; } .coach-grid{ grid-template-columns:1fr; } }
+.plan-month{ margin-top:8px; }
+.plan-month-head{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:18px; }
+.plan-month-head .edge-num{ text-transform:uppercase; letter-spacing:1.5px; }
+.plan-month-head h2{ font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.5px; font-size:clamp(26px, 3.4vw, 36px); line-height:1; margin:0; }
+.plan-month-note{ color:var(--muted); margin:0; }

@@ -3,6 +3,7 @@ redirect_from: /writing/leadership/maxims/
 title: "The Maxims"
 subtitle: "Shedding the myths of what it means to be a creative leader."
 order: 1
+plan_month: 0
 slides: maxims
 slide_count: 7
 preview_slides: 2

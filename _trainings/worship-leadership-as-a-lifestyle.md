@@ -3,6 +3,7 @@ redirect_from: /writing/leadership/worship-leadership-as-a-lifestyle/
 title: "Worship Leadership As A Lifestyle"
 subtitle: "Worship leadership is a lifestyle, not just a role."
 order: 3
+plan_month: 2
 slides: worship-leadership-as-a-lifestyle
 slide_count: 9
 preview_slides: 1

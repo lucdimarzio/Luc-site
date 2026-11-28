@@ -3,6 +3,7 @@ redirect_from: /writing/leadership/trust-the-process/
 title: "Trust the Process"
 subtitle: "Discovering how to unlock your creative potential."
 order: 6
+plan_month: 5
 slides: trust-the-process
 slide_count: 20
 preview_slides: 3

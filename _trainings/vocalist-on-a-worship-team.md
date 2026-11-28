@@ -3,6 +3,7 @@ redirect_from: /writing/leadership/vocalist-on-a-worship-team/
 title: "Being a Vocalist on a Worship Team"
 subtitle: "Practices, focal points and health for vocalists on a worship team."
 order: 7
+plan_month: 3
 slides: vocalist-on-a-worship-team
 slide_count: 9
 preview_slides: 1

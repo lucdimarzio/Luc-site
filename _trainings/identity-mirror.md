@@ -3,6 +3,7 @@ redirect_from: /writing/leadership/identity-mirror/
 title: "Identity Mirror"
 subtitle: "Our true identity in Christ."
 order: 9
+plan_month: 3
 slides: identity-mirror
 slide_count: 12
 preview_slides: 3
