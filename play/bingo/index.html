@@ -1,0 +1,209 @@
+---
+# Super Bowl Bingo. Squares, teams and game-day details live in play/bingo/data.js.
+layout: null
+sitemap: false
+---
+{%- assign v = site.time | date: '%s' -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Super Bowl Bingo — Luc DiMarzio</title>
+  <meta name="description" content="Pick your team, get your own Super Bowl Bingo card, and mark it off during the game, the halftime show and the commercials." />
+  <meta property="og:title" content="Super Bowl Bingo" />
+  <meta property="og:description" content="Pick your team. Get your card. Something for everybody on the broadcast." />
+  <meta name="theme-color" content="#0b0c10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Anton&family=Space+Mono:wght@400;700&display=swap" />
+  <style>
+    :root{
+      --bg:#0b0c10; --panel:#12131a; --panel2:#1a1c25; --text:#f2f3f5; --muted:#b7bac3;
+      --line:rgba(242,243,245,.14); --gold:#e5b84b;
+      --team:#06b6d4; --team-alt:#22d3ee;
+      --font:"Avenir Next","Avenir","Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --display:"Anton","Impact","Arial Narrow Bold",sans-serif;
+      --mono:"Space Mono",ui-monospace,Menlo,monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:var(--font); color:var(--text); line-height:1.45; min-height:100dvh; -webkit-tap-highlight-color:transparent;
+      background:radial-gradient(900px 520px at 15% -12%, color-mix(in srgb, var(--team) 38%, transparent), transparent 62%), var(--bg);
+      transition:background .4s;
+    }
+    a{color:var(--gold)}
+    main{max-width:560px;margin:0 auto;padding:max(14px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+    section{display:flex;flex-direction:column;gap:14px}
+    section[hidden]{display:none}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .logo{font-family:var(--display);font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1;color:var(--text);text-decoration:none}
+    .logo small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+    .tag{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+    .tag.test{color:var(--gold);border-color:rgba(229,184,75,.4)}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+    h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,12vw,58px);line-height:.95;margin:4px 0 10px;text-transform:uppercase;letter-spacing:.01em}
+    h2{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+    p{margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+    label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+    input{width:100%;font:inherit;font-size:18px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none}
+    input:focus{border-color:var(--gold)}
+    .btn{display:block;width:100%;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:13px 14px;cursor:pointer;background:var(--gold);color:#241a02;text-align:center}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .btn:active{transform:translateY(1px)}
+    .row{display:flex;gap:8px}
+    .row > *{flex:1;min-width:0}
+    .pill{font:inherit;font-size:13px;font-weight:700;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+    .pill[aria-pressed="true"]{background:var(--gold);color:#241a02;border-color:var(--gold)}
+
+    /* team picker */
+    .teams{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .team{font:inherit;cursor:pointer;text-align:left;border:0;border-radius:14px;padding:14px;color:#fff;min-height:78px;display:flex;flex-direction:column;justify-content:flex-end;
+      background:linear-gradient(135deg, var(--c) 0%, var(--c) 62%, var(--c2) 62.2%, var(--c2) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+    .team .city{font-size:12px;font-weight:600;opacity:.85;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+    .team .nick{font-family:var(--display);font-size:28px;line-height:1;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+    .teams.two .team{min-height:140px}
+    .teams.two .team .nick{font-size:40px}
+
+    /* the card */
+    .cardhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+    .cardhead h1{margin:0;font-size:clamp(34px,10vw,48px)}
+    .status{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);text-align:right;white-space:nowrap}
+    .status.win{color:var(--gold)}
+    .letters,.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+    .letters span{font-family:var(--display);font-size:30px;text-align:center;line-height:1.1;color:var(--team-alt);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+    .sq{position:relative;aspect-ratio:1;font:inherit;font-size:clamp(9.5px,2.65vw,13px);font-weight:600;line-height:1.15;color:var(--text);
+      background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+      hyphens:auto;-webkit-hyphens:auto;word-break:break-word;transition:background .15s, transform .1s}
+    .sq:active{transform:scale(.96)}
+    .sq.on{background:var(--team);border-color:var(--team-alt);color:#fff}
+    .sq.on::after{content:"";position:absolute;inset:14%;border:3px solid var(--team-alt);border-radius:50%;opacity:.55;pointer-events:none}
+    .sq.line{box-shadow:0 0 0 2px var(--gold);}
+    .sq.free{background:var(--team);color:#fff;font-family:var(--display);font-size:clamp(16px,5vw,24px);letter-spacing:.04em;cursor:default}
+    .sq .q{display:none;position:absolute;top:3px;right:4px;font-style:normal;font-size:10px;font-weight:800;width:14px;height:14px;line-height:14px;border-radius:50%;background:var(--gold);color:#241a02}
+    body.explain .sq .q{display:block}
+    body.explain .sq:not(.free){border-style:dashed}
+    .toolbar{display:flex;gap:6px;flex-wrap:wrap}
+    .note{font-size:13px;color:var(--gold);border:1px solid rgba(229,184,75,.35);border-radius:12px;padding:10px 12px;margin:0}
+
+    /* sheets */
+    .sheet{width:min(520px,100%);max-height:85dvh;margin:auto auto 0;padding:18px 18px max(22px, env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;background:var(--panel);color:var(--text);overflow:auto}
+    .sheet::backdrop{background:rgba(5,6,9,.72);backdrop-filter:blur(4px)}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .sheet-head h2{margin:0}
+    .sheet ul{padding-left:20px;margin:0}
+    .sheet li{margin-bottom:8px}
+    #winSheet{text-align:center}
+    #winText{font-family:var(--display);font-size:72px;line-height:1;color:var(--gold);margin:8px 0 4px;text-transform:uppercase}
+    @media (min-width:560px){ .sheet{margin:auto;border-radius:22px;border-bottom:1px solid var(--line)} }
+
+    /* review page */
+    #review details{margin-bottom:10px}
+    #review summary{cursor:pointer}
+    #review h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin:14px 0 6px}
+    #review h3 small{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+    #review ul{margin:0;padding-left:20px;font-size:14px}
+    #review code{font-size:11px;color:var(--muted)}
+
+    /* paper copy, like the old days */
+    @media print{
+      body{background:#fff !important;color:#000}
+      .top,.toolbar,.noprint,#stale{display:none !important}
+      main{max-width:none;padding:0}
+      .cardhead h1,.status,#cardWho{color:#000}
+      .letters span{color:#000;text-shadow:none}
+      .sq,.sq.on,.sq.free{background:#fff !important;color:#000 !important;border:1.5px solid #000;border-radius:0;font-size:11px;box-shadow:none !important}
+      .sq.on::after{display:none}
+      .grid,.letters{gap:0}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top">
+      <a class="logo" href="/play/bingo/">Super Bowl Bingo<small id="kickoffLine">Super Bowl LXI</small></a>
+      <span id="modeTag" class="tag">Preview</span>
+    </div>
+
+    <!-- HOME -->
+    <section id="home" hidden>
+      <div class="card">
+        <h1>Pick your team. Get your card.</h1>
+        <p class="muted">Every card is built fresh for the team you're rooting for. Big plays, the halftime show, the commercials, the Gatorade bath: no matter how much football you know, there's something on the broadcast you're watching for.</p>
+        <p class="mono" id="countdown"></p>
+      </div>
+      <div class="card">
+        <label for="name">Your name (so people know whose bingo it is)</label>
+        <input id="name" autocomplete="nickname" maxlength="24" placeholder="e.g. Aunt Linda" />
+      </div>
+      <div class="card">
+        <h2 id="teamPrompt">Who are you rooting for?</h2>
+        <p id="preNote" class="note" hidden>The matchup isn't set yet, so for now you can try a card for any of the top contenders. Squares get finalized the week of the game.</p>
+        <div id="teams" class="teams" style="margin-top:12px"></div>
+      </div>
+      <button id="resume" class="btn ghost" hidden></button>
+      <button id="rulesBtn" class="btn ghost" type="button">How to play</button>
+    </section>
+
+    <!-- CARD -->
+    <section id="card" hidden>
+      <div class="cardhead">
+        <div>
+          <div id="cardWho" class="mono muted"></div>
+          <h1 id="cardTitle"></h1>
+        </div>
+        <div id="status" class="status"></div>
+      </div>
+      <p id="stale" class="note" hidden>New squares are out since you drew this card. Tap "New card" whenever you want an updated one.</p>
+      <div class="letters" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+      <div id="grid" class="grid"></div>
+      <div class="toolbar">
+        <button id="explainBtn" class="pill" type="button" aria-pressed="false">? Explain mode</button>
+        <button id="shareBtn" class="pill" type="button">Invite friends</button>
+        <button id="printBtn" class="pill" type="button">Print</button>
+        <button id="newBtn" class="pill" type="button">New card</button>
+      </div>
+      <p class="muted noprint" style="font-size:13px">Tap a square when it happens. Tap again to undo. Turn on <b>Explain mode</b> and tap any square with a <b>?</b> to see what it means. Your card stays saved on this phone.</p>
+    </section>
+
+    <section id="reviewSec" hidden>
+      <div class="card"><h1>Square review</h1><p class="muted">Every square each team can get, with names filled in. Edit <code>play/bingo/data.js</code> to change them.</p></div>
+      <div id="review"></div>
+    </section>
+  </main>
+
+  <dialog id="rulesSheet" class="sheet">
+    <div class="sheet-head"><h2>How to play</h2><button class="pill" data-close type="button">Close</button></div>
+    <ul>
+      <li>Pick the team you're rooting for. Your card is built just for them, so no two cards are the same.</li>
+      <li>When something on your card happens in the game, at halftime or in a commercial, tap it.</li>
+      <li>Five in a row (across, down or corner to corner) is a BINGO. The center is free.</li>
+      <li>Squares that name your team or its players only count for your team. Everything else counts no matter who does it.</li>
+      <li>Not sure what a square means? Turn on Explain mode and tap it.</li>
+      <li>First to call it at your party wins. Show your phone to prove it.</li>
+    </ul>
+  </dialog>
+  <dialog id="hintSheet" class="sheet">
+    <div class="sheet-head"><h2 id="hintText"></h2><button class="pill" data-close type="button">Got it</button></div>
+    <p id="hintBody"></p>
+  </dialog>
+  <dialog id="winSheet" class="sheet">
+    <div id="winText">BINGO!</div>
+    <p id="winWho" class="mono muted"></p>
+    <p>Yell it out and show your card.</p>
+    <button class="btn" data-close type="button">Back to my card</button>
+  </dialog>
+
+  <script type="importmap">
+    { "imports": { "bingo-data": "/play/bingo/data.js?v={{ v }}" } }
+  </script>
+  <script type="module" src="/play/bingo/bingo.js?v={{ v }}"></script>
+</body>
+</html>
